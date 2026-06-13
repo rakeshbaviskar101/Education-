@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Education 3D Website</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg,#0f172a,#1e293b,#020617);
+      min-height:100vh;
+      overflow:hidden;
+      color:white;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      perspective:1000px;
+    }
+
+    /* Animated background circles */
+    .circle{
+      position:absolute;
+      border-radius:50%;
+      background:rgba(255,255,255,0.08);
+      animation: float 8s infinite ease-in-out;
+      filter: blur(2px);
+    }
+
+    .circle:nth-child(1){
+      width:200px;
+      height:200px;
+      top:10%;
+      left:10%;
+    }
+
+    .circle:nth-child(2){
+      width:300px;
+      height:300px;
+      bottom:5%;
+      right:8%;
+      animation-delay:2s;
+    }
+
+    .circle:nth-child(3){
+      width:150px;
+      height:150px;
+      top:60%;
+      left:20%;
+      animation-delay:4s;
+    }
+
+    @keyframes float{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-30px);
+      }
+    }
+
+    /* Main Card */
+    .container{
+      width:85%;
+      max-width:1000px;
+      padding:40px;
+      border-radius:25px;
+      background: rgba(255,255,255,0.08);
+      backdrop-filter: blur(15px);
+      box-shadow:0 20px 40px rgba(0,0,0,0.5);
+      transform-style: preserve-3d;
+      animation: rotateCard 6s infinite alternate ease-in-out;
+    }
+
+    @keyframes rotateCard{
+      0%{
+        transform: rotateY(-6deg) rotateX(4deg);
+      }
+      100%{
+        transform: rotateY(6deg) rotateX(-4deg);
+      }
+    }
+
+    h1{
+      text-align:center;
+      font-size:4rem;
+      margin-bottom:20px;
+      color:#38bdf8;
+      text-shadow:0 0 20px #38bdf8;
+      transform:translateZ(60px);
+    }
+
+    p{
+      font-size:1.3rem;
+      line-height:1.8;
+      text-align:center;
+      color:#e2e8f0;
+      margin-bottom:25px;
+      transform:translateZ(40px);
+    }
+
+    .btn{
+      display:block;
+      width:220px;
+      margin:20px auto;
+      padding:15px 25px;
+      text-align:center;
+      border:none;
+      border-radius:50px;
+      background:linear-gradient(90deg,#06b6d4,#3b82f6);
+      color:white;
+      font-size:1.1rem;
+      cursor:pointer;
+      transition:0.4s;
+      text-decoration:none;
+      box-shadow:0 10px 20px rgba(0,0,0,0.4);
+      transform:translateZ(50px);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 15px 25px rgba(59,130,246,0.6);
+    }
+
+    .book{
+      font-size:80px;
+      text-align:center;
+      margin-bottom:20px;
+      animation: bookFloat 3s infinite ease-in-out;
+      transform:translateZ(70px);
+    }
+
+    @keyframes bookFloat{
+      0%,100%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    @media(max-width:768px){
+      h1{
+        font-size:2.5rem;
+      }
+
+      p{
+        font-size:1rem;
+      }
+
+      .container{
+        padding:25px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="circle"></div>
+  <div class="circle"></div>
+  <div class="circle"></div>
+
+  <!-- Main Content -->
+  <div class="container">
+
+    <div class="book">📚</div>
+
+    <h1>Education</h1>
+
+    <p>
+      Study is very important in life to become independent.
+      Knowledge is very necessary which can be gained through reading books.
+      Education keeps us mentally strong, focused, and helps us achieve success in life.
+    </p>
+
+    <a href="#" class="btn">Start Learning</a>
+
+  </div>
+
+</body>
+</html>
